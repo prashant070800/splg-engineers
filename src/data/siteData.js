@@ -10,16 +10,16 @@ export const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ||
 export const CONTACT_FORM_ENDPOINT = import.meta.env.VITE_CONTACT_FORM_ENDPOINT || '';
 
 export const SITE_ASSETS = {
-  "favicon": "./images/1771308294-5616-favicon.png",
-  "logoDark": "./images/1771308294-9583-logo-2.png",
-  "logoLight": "./images/1771308379-6089-logo-7-light.png",
+  "favicon": "/images/1771308294-5616-favicon.png",
+  "logoDark": "/images/1771308294-9583-logo-2.png",
+  "logoLight": "/images/1771308379-6089-logo-7-light.png",
   "aboutBanner": null,
-  "aboutSide": "./images/1771317629-2567-s1.jpg",
-  "statsBg": "./images/bg-2.jpg",
-  "acceptBadge": "./images/accept.png",
-  "mission": "./images/1771234792-5972-pic1.jpg",
-  "whyUs": "./images/1771234908-2028-pic2.jpg",
-  "quality": "./images/1771235112-9782-pic3.jpg"
+  "aboutSide": "/images/1771317629-2567-s1.jpg",
+  "statsBg": "/images/bg-2.jpg",
+  "acceptBadge": "/images/accept.png",
+  "mission": "/images/1771234792-5972-pic1.jpg",
+  "whyUs": "/images/1771234908-2028-pic2.jpg",
+  "quality": "/images/1771235112-9782-pic3.jpg"
 };
 
 export const COMPANY_INFO = {
@@ -55,13 +55,13 @@ export const HERO_SLIDES = [
   {
     "title": "Hydraulic & Marine Engineering Services",
     "subtitle": "We provide expert hydraulic riding squad services (Seaman Book holders) for dry dock and onboard repairs worldwide.",
-    "image": "./images/1771310586-6645-1.jpg",
+    "image": "/images/1771310586-6645-1.jpg",
     "kicker": "Welcome to SPLG Engineers"
   },
   {
     "title": "Steering Gear System",
     "subtitle": "Complete dry dock servicing including ram seal renewal, hydraulic pumps, valve blocks overhauling & system testing.",
-    "image": "./images/1771310611-6819-1.jpg",
+    "image": "/images/1771310611-6819-1.jpg",
     "kicker": "Welcome to SPLG Engineers"
   }
 ];
@@ -70,7 +70,7 @@ export const CATEGORIES = [
   {
     "slug": "automation-work",
     "name": "Automation work",
-    "image": "./images/1771312222-8271-whatsapp-image-2026-02-17-at-12-38-19-pm.jpeg",
+    "image": "/images/1771312222-8271-whatsapp-image-2026-02-17-at-12-38-19-pm.jpeg",
     "productSlugs": [
       "valve-remote-control-system",
       "tank-radar-gauging-system",
@@ -82,13 +82,13 @@ export const CATEGORIES = [
   {
     "slug": "hydraulics-work",
     "name": "Hydraulics Work",
-    "image": "./images/1771313324-4624-whatsapp-image-2026-02-17-at-12-38-31-pm.jpeg",
+    "image": "/images/1771313324-4624-whatsapp-image-2026-02-17-at-12-38-31-pm.jpeg",
     "productSlugs": []
   },
   {
     "slug": "mechanical-work",
     "name": "Mechanical Work",
-    "image": "./images/1771313367-9945-whatsapp-image-2026-02-17-at-12-41-56-pm.jpeg",
+    "image": "/images/1771313367-9945-whatsapp-image-2026-02-17-at-12-41-56-pm.jpeg",
     "productSlugs": [
       "gate-valves",
       "hydraulic-pump-overhauling",
@@ -103,7 +103,7 @@ export const CATEGORIES = [
   {
     "slug": "fabrication-work",
     "name": "Fabrication Work",
-    "image": "./images/1771314216-6420-whatsapp-image-2026-02-17-at-12-46-27-pm-1.jpeg",
+    "image": "/images/1771314216-6420-whatsapp-image-2026-02-17-at-12-46-27-pm-1.jpeg",
     "productSlugs": []
   }
 ];
@@ -124,23 +124,23 @@ export const CORE_STRENGTHS = [
   {
     id: 'mission',
     title: 'Mission',
-    image: './images/1771234792-5972-pic1.jpg',
+    image: '/images/1771234792-5972-pic1.jpg',
     description:
       'Our mission is to deliver reliable, safe, and cost-effective Marine & Hydraulic Engineering solutions. We specialize in dry dock services, steering gear overhauling, deck machinery repairs, and main engine auxiliary support. Through technical expertise, fast mobilization, and quality workmanship, we aim to minimize vessel downtime and ensure smooth marine operations worldwide.',
   },
   {
     id: 'why-us',
     title: 'Why Us ?',
-    image: './images/1771234908-2028-pic2.jpg',
+    image: '/images/1771234908-2028-pic2.jpg',
     description:
       'We provide expert dry dock support, hydraulic system troubleshooting, VRCS retrofitting, and deck crane & windlass overhauling. Our experienced marine engineers ensure safety compliance, precision workmanship, and on-time project delivery. With global port support and customer-focused service, we are a trusted partner for ship owners and fleet managers.',
   },
   {
     id: 'quality-policy',
     title: 'Quality Policy',
-    image: './images/1771235112-9782-pic3.jpg',
+    image: '/images/1771235112-9782-pic3.jpg',
     description:
-      'We are committed to maintaining the highest standards of quality in all marine engineering services. Our processes follow maker’s manuals, class requirements, and strict safety regulations. Through skilled technicians, genuine spare parts, and detailed testing procedures, we ensure reliable performance, long-term durability, and complete customer satisfaction.',
+      'We are committed to maintaining the highest standards of quality in all marine engineering services. Our processes follow makerâ€™s manuals, class requirements, and strict safety regulations. Through skilled technicians, genuine spare parts, and detailed testing procedures, we ensure reliable performance, long-term durability, and complete customer satisfaction.',
   },
 ];
 
@@ -150,11 +150,11 @@ export const PRODUCTS = [
     "title": "AC And ITS Controls",
     "categorySlug": "mechanical-work",
     "images": [
-      "./images/1771314448-1041-whatsapp-image-2026-02-17-at-12-49-37-pm.jpeg",
-      "./images/1771314448-9287-whatsapp-image-2026-02-17-at-12-49-37-pm-4.jpeg",
-      "./images/1771314448-6118-whatsapp-image-2026-02-17-at-12-49-37-pm-3.jpeg",
-      "./images/1771314448-7048-whatsapp-image-2026-02-17-at-12-49-37-pm-2.jpeg",
-      "./images/1771314448-3554-whatsapp-image-2026-02-17-at-12-49-37-pm-1.jpeg"
+      "/images/1771314448-1041-whatsapp-image-2026-02-17-at-12-49-37-pm.jpeg",
+      "/images/1771314448-9287-whatsapp-image-2026-02-17-at-12-49-37-pm-4.jpeg",
+      "/images/1771314448-6118-whatsapp-image-2026-02-17-at-12-49-37-pm-3.jpeg",
+      "/images/1771314448-7048-whatsapp-image-2026-02-17-at-12-49-37-pm-2.jpeg",
+      "/images/1771314448-3554-whatsapp-image-2026-02-17-at-12-49-37-pm-1.jpeg"
     ],
     "summary": "AC Plant Servicing & Overhauling",
     "blocks": [
@@ -182,8 +182,8 @@ export const PRODUCTS = [
     "title": "Ballast Water Draft Gauging System",
     "categorySlug": "automation-work",
     "images": [
-      "./images/1771314264-4183-whatsapp-image-2026-02-17-at-12-46-27-pm-1.jpeg",
-      "./images/1771314264-7539-whatsapp-image-2026-02-17-at-12-46-27-pm.jpeg"
+      "/images/1771314264-4183-whatsapp-image-2026-02-17-at-12-46-27-pm-1.jpeg",
+      "/images/1771314264-7539-whatsapp-image-2026-02-17-at-12-46-27-pm.jpeg"
     ],
     "summary": "Our services ensure accurate measurement and calibration of ballast water, draft, and fuel systems to maintain vessel stability and compliance.",
     "blocks": [
@@ -206,9 +206,9 @@ export const PRODUCTS = [
     "title": "Cranes Hydraulic and Eloctronic Control Repair and Inspection Services",
     "categorySlug": "mechanical-work",
     "images": [
-      "./images/1771315146-3513-whatsapp-image-2026-02-17-at-12-53-27-pm-2.jpeg",
-      "./images/1771315146-4670-whatsapp-image-2026-02-17-at-12-53-27-pm-1.jpeg",
-      "./images/1771315146-6078-whatsapp-image-2026-02-17-at-12-53-27-pm.jpeg"
+      "/images/1771315146-3513-whatsapp-image-2026-02-17-at-12-53-27-pm-2.jpeg",
+      "/images/1771315146-4670-whatsapp-image-2026-02-17-at-12-53-27-pm-1.jpeg",
+      "/images/1771315146-6078-whatsapp-image-2026-02-17-at-12-53-27-pm.jpeg"
     ],
     "summary": "Mechanical & Hydraulic Overhauling",
     "blocks": [
@@ -219,7 +219,7 @@ export const PRODUCTS = [
       {
         "type": "list",
         "items": [
-          "Hydraulic Pump & Motor Reconditioning: Expert overhauling of axial piston pumps and motors with a focus on restoring 0–100% flow accuracy and system pressure.",
+          "Hydraulic Pump & Motor Reconditioning: Expert overhauling of axial piston pumps and motors with a focus on restoring 0â€“100% flow accuracy and system pressure.",
           "Cylinder & Luffing Services: Repairing and resealing of luffing, folding, and telescopic cylinders, including rectification of internal leakages and piston rod re-chroming.",
           "Winch & Slewing Gearbox Maintenance: Complete teardown of slewing and hoisting gearboxes to replace worn pivot bearings, oil seals, and brake linings.",
           "Mechanical Integrity: Inspection and repair of crane jibs, sheave blocks, and hook blocks to ensure structural safety."
@@ -232,10 +232,10 @@ export const PRODUCTS = [
     "title": "Gate Valves",
     "categorySlug": "mechanical-work",
     "images": [
-      "./images/1771313643-9264-whatsapp-image-2026-02-17-at-12-41-56-pm.jpeg",
-      "./images/1771313693-7769-whatsapp-image-2026-02-17-at-12-42-53-pm-1.jpeg",
-      "./images/1771313693-5753-whatsapp-image-2026-02-17-at-12-42-53-pm.jpeg",
-      "./images/1771313693-6314-whatsapp-image-2026-02-17-at-12-41-56-pm-1.jpeg"
+      "/images/1771313643-9264-whatsapp-image-2026-02-17-at-12-41-56-pm.jpeg",
+      "/images/1771313693-7769-whatsapp-image-2026-02-17-at-12-42-53-pm-1.jpeg",
+      "/images/1771313693-5753-whatsapp-image-2026-02-17-at-12-42-53-pm.jpeg",
+      "/images/1771313693-6314-whatsapp-image-2026-02-17-at-12-41-56-pm-1.jpeg"
     ],
     "summary": "Dredge Gate Valve Overhauling",
     "blocks": [
@@ -262,13 +262,13 @@ export const PRODUCTS = [
     "title": "Hydraulic Actuators",
     "categorySlug": "mechanical-work",
     "images": [
-      "./images/1771314640-9123-whatsapp-image-2026-02-17-at-12-50-46-pm-4.jpeg",
-      "./images/1771314640-5521-whatsapp-image-2026-02-17-at-12-50-46-pm-1.jpeg",
-      "./images/1771314640-4758-whatsapp-image-2026-02-17-at-12-50-46-pm-2.jpeg",
-      "./images/1771314640-8929-whatsapp-image-2026-02-17-at-12-50-46-pm-3.jpeg",
-      "./images/1771314640-9058-whatsapp-image-2026-02-17-at-12-50-46-pm-5.jpeg",
-      "./images/1771314640-6432-whatsapp-image-2026-02-17-at-12-50-46-pm-6.jpeg",
-      "./images/1771314640-8844-whatsapp-image-2026-02-17-at-12-50-46-pm.jpeg"
+      "/images/1771314640-9123-whatsapp-image-2026-02-17-at-12-50-46-pm-4.jpeg",
+      "/images/1771314640-5521-whatsapp-image-2026-02-17-at-12-50-46-pm-1.jpeg",
+      "/images/1771314640-4758-whatsapp-image-2026-02-17-at-12-50-46-pm-2.jpeg",
+      "/images/1771314640-8929-whatsapp-image-2026-02-17-at-12-50-46-pm-3.jpeg",
+      "/images/1771314640-9058-whatsapp-image-2026-02-17-at-12-50-46-pm-5.jpeg",
+      "/images/1771314640-6432-whatsapp-image-2026-02-17-at-12-50-46-pm-6.jpeg",
+      "/images/1771314640-8844-whatsapp-image-2026-02-17-at-12-50-46-pm.jpeg"
     ],
     "summary": "Our Hydraulic Actuator Servicing and Overhauling services are designed to ensure the total reliability of critical valve operations within ballast and...",
     "blocks": [
@@ -283,12 +283,12 @@ export const PRODUCTS = [
     "title": "Hydraulic Pump Overhauling",
     "categorySlug": "mechanical-work",
     "images": [
-      "./images/1771313908-6246-whatsapp-image-2026-02-17-at-12-44-37-pm.jpeg",
-      "./images/1771313932-1859-whatsapp-image-2026-02-17-at-12-44-37-pm-5.jpeg",
-      "./images/1771313932-1700-whatsapp-image-2026-02-17-at-12-44-37-pm-4.jpeg",
-      "./images/1771313932-9831-whatsapp-image-2026-02-17-at-12-44-37-pm-3.jpeg",
-      "./images/1771313932-5084-whatsapp-image-2026-02-17-at-12-44-37-pm-2.jpeg",
-      "./images/1771313932-6505-whatsapp-image-2026-02-17-at-12-44-37-pm-1.jpeg"
+      "/images/1771313908-6246-whatsapp-image-2026-02-17-at-12-44-37-pm.jpeg",
+      "/images/1771313932-1859-whatsapp-image-2026-02-17-at-12-44-37-pm-5.jpeg",
+      "/images/1771313932-1700-whatsapp-image-2026-02-17-at-12-44-37-pm-4.jpeg",
+      "/images/1771313932-9831-whatsapp-image-2026-02-17-at-12-44-37-pm-3.jpeg",
+      "/images/1771313932-5084-whatsapp-image-2026-02-17-at-12-44-37-pm-2.jpeg",
+      "/images/1771313932-6505-whatsapp-image-2026-02-17-at-12-44-37-pm-1.jpeg"
     ],
     "summary": "Our Hydraulic Pump Overhauling services are designed to restore the efficiency and pressure-generating capacity of your ship's most vital power...",
     "blocks": [
@@ -311,10 +311,10 @@ export const PRODUCTS = [
     "title": "Hydraulic Winch Overhauling and Test",
     "categorySlug": "mechanical-work",
     "images": [
-      "./images/1771315089-9623-whatsapp-image-2026-02-17-at-12-52-40-pm-1.jpeg",
-      "./images/1771315089-1591-whatsapp-image-2026-02-17-at-12-52-40-pm-3.jpeg",
-      "./images/1771315089-3532-whatsapp-image-2026-02-17-at-12-52-40-pm-2.jpeg",
-      "./images/1771315089-9547-whatsapp-image-2026-02-17-at-12-52-40-pm.jpeg"
+      "/images/1771315089-9623-whatsapp-image-2026-02-17-at-12-52-40-pm-1.jpeg",
+      "/images/1771315089-1591-whatsapp-image-2026-02-17-at-12-52-40-pm-3.jpeg",
+      "/images/1771315089-3532-whatsapp-image-2026-02-17-at-12-52-40-pm-2.jpeg",
+      "/images/1771315089-9547-whatsapp-image-2026-02-17-at-12-52-40-pm.jpeg"
     ],
     "summary": "Comprehensive Overhaul & Repair Services",
     "blocks": [
@@ -343,13 +343,13 @@ export const PRODUCTS = [
     "title": "IG And Boilers Control System",
     "categorySlug": "automation-work",
     "images": [
-      "./images/1771314365-5194-whatsapp-image-2026-02-17-at-12-48-05-pm-4.jpeg",
-      "./images/1771314365-3713-whatsapp-image-2026-02-17-at-12-48-05-pm-1.jpeg",
-      "./images/1771314365-7617-whatsapp-image-2026-02-17-at-12-48-05-pm-2.jpeg",
-      "./images/1771314365-1947-whatsapp-image-2026-02-17-at-12-48-05-pm-3.jpeg",
-      "./images/1771314365-2305-whatsapp-image-2026-02-17-at-12-48-05-pm-5.jpeg",
-      "./images/1771314365-7628-whatsapp-image-2026-02-17-at-12-48-05-pm-6.jpeg",
-      "./images/1771314365-2585-whatsapp-image-2026-02-17-at-12-48-05-pm.jpeg"
+      "/images/1771314365-5194-whatsapp-image-2026-02-17-at-12-48-05-pm-4.jpeg",
+      "/images/1771314365-3713-whatsapp-image-2026-02-17-at-12-48-05-pm-1.jpeg",
+      "/images/1771314365-7617-whatsapp-image-2026-02-17-at-12-48-05-pm-2.jpeg",
+      "/images/1771314365-1947-whatsapp-image-2026-02-17-at-12-48-05-pm-3.jpeg",
+      "/images/1771314365-2305-whatsapp-image-2026-02-17-at-12-48-05-pm-5.jpeg",
+      "/images/1771314365-7628-whatsapp-image-2026-02-17-at-12-48-05-pm-6.jpeg",
+      "/images/1771314365-2585-whatsapp-image-2026-02-17-at-12-48-05-pm.jpeg"
     ],
     "summary": "Inert Gas (IG) System Services",
     "blocks": [
@@ -364,7 +364,7 @@ export const PRODUCTS = [
       {
         "type": "list",
         "items": [
-          "Oxygen Analyzer Calibration: Precise calibration of O₂ sensors and transmitters to ensure readings remain below the critical 8% threshold.",
+          "Oxygen Analyzer Calibration: Precise calibration of Oâ‚‚ sensors and transmitters to ensure readings remain below the critical 8% threshold.",
           "Deck Seal & Scrubber Maintenance: Overhauling deck water seals and scrubber towers to ensure gas cooling and removal of sulfur/soot.",
           "Safety Interlock Testing: Troubleshooting and testing alarms and trips, including high gas temperature, low water pressure, and high scrubber level shutdowns.",
           "IGG Furnace Control: Repairing the automated control logic for burner start-up, gas-freeing modes, and pressure regulation."
@@ -377,8 +377,8 @@ export const PRODUCTS = [
     "title": "Main Engine Overhauls",
     "categorySlug": "mechanical-work",
     "images": [
-      "./images/1771314517-6742-whatsapp-image-2026-02-17-at-12-50-05-pm.jpeg",
-      "./images/1771314517-9639-whatsapp-image-2026-02-17-at-12-50-05-pm-1.jpeg"
+      "/images/1771314517-6742-whatsapp-image-2026-02-17-at-12-50-05-pm.jpeg",
+      "/images/1771314517-9639-whatsapp-image-2026-02-17-at-12-50-05-pm-1.jpeg"
     ],
     "summary": "Main Engine Services (Two-Stroke & Four-Stroke)",
     "blocks": [
@@ -406,13 +406,13 @@ export const PRODUCTS = [
     "title": "Main Engine Safety System, Governer Control And Telegraph",
     "categorySlug": "automation-work",
     "images": [
-      "./images/1771314718-6920-whatsapp-image-2026-02-17-at-12-51-31-pm-2.jpeg",
-      "./images/1771314718-5256-whatsapp-image-2026-02-17-at-12-51-31-pm-1.jpeg",
-      "./images/1771314718-7133-whatsapp-image-2026-02-17-at-12-51-31-pm-3.jpeg",
-      "./images/1771314718-5822-whatsapp-image-2026-02-17-at-12-51-31-pm-4.jpeg",
-      "./images/1771314718-5589-whatsapp-image-2026-02-17-at-12-51-31-pm-5.jpeg",
-      "./images/1771314718-1709-whatsapp-image-2026-02-17-at-12-51-31-pm-6.jpeg",
-      "./images/1771314718-9504-whatsapp-image-2026-02-17-at-12-51-31-pm.jpeg"
+      "/images/1771314718-6920-whatsapp-image-2026-02-17-at-12-51-31-pm-2.jpeg",
+      "/images/1771314718-5256-whatsapp-image-2026-02-17-at-12-51-31-pm-1.jpeg",
+      "/images/1771314718-7133-whatsapp-image-2026-02-17-at-12-51-31-pm-3.jpeg",
+      "/images/1771314718-5822-whatsapp-image-2026-02-17-at-12-51-31-pm-4.jpeg",
+      "/images/1771314718-5589-whatsapp-image-2026-02-17-at-12-51-31-pm-5.jpeg",
+      "/images/1771314718-1709-whatsapp-image-2026-02-17-at-12-51-31-pm-6.jpeg",
+      "/images/1771314718-9504-whatsapp-image-2026-02-17-at-12-51-31-pm.jpeg"
     ],
     "summary": "Specialized Troubleshooting & Technical Services",
     "blocks": [
@@ -431,9 +431,9 @@ export const PRODUCTS = [
     "title": "Tank Radar Gauging System",
     "categorySlug": "automation-work",
     "images": [
-      "./images/1771314118-7295-whatsapp-image-2026-02-17-at-12-45-56-pm.jpeg",
-      "./images/1771314126-5132-whatsapp-image-2026-02-17-at-12-45-56-pm-2.jpeg",
-      "./images/1771314126-5310-whatsapp-image-2026-02-17-at-12-45-56-pm-1.jpeg"
+      "/images/1771314118-7295-whatsapp-image-2026-02-17-at-12-45-56-pm.jpeg",
+      "/images/1771314126-5132-whatsapp-image-2026-02-17-at-12-45-56-pm-2.jpeg",
+      "/images/1771314126-5310-whatsapp-image-2026-02-17-at-12-45-56-pm-1.jpeg"
     ],
     "summary": "Our services ensure accurate measurement and calibration of ballast water, draft, and fuel systems to maintain vessel stability and compliance.",
     "blocks": [
@@ -456,12 +456,12 @@ export const PRODUCTS = [
     "title": "Turbo Charger Overhauling and Servicing",
     "categorySlug": "mechanical-work",
     "images": [
-      "./images/1771314940-7757-whatsapp-image-2026-02-17-at-12-52-08-pm-2.jpeg",
-      "./images/1771314940-4994-whatsapp-image-2026-02-17-at-12-52-08-pm-1.jpeg",
-      "./images/1771314940-7855-whatsapp-image-2026-02-17-at-12-52-08-pm-3.jpeg",
-      "./images/1771314940-6944-whatsapp-image-2026-02-17-at-12-52-08-pm-4.jpeg",
-      "./images/1771314940-1544-whatsapp-image-2026-02-17-at-12-52-08-pm-5.jpeg",
-      "./images/1771314940-4784-whatsapp-image-2026-02-17-at-12-52-08-pm.jpeg"
+      "/images/1771314940-7757-whatsapp-image-2026-02-17-at-12-52-08-pm-2.jpeg",
+      "/images/1771314940-4994-whatsapp-image-2026-02-17-at-12-52-08-pm-1.jpeg",
+      "/images/1771314940-7855-whatsapp-image-2026-02-17-at-12-52-08-pm-3.jpeg",
+      "/images/1771314940-6944-whatsapp-image-2026-02-17-at-12-52-08-pm-4.jpeg",
+      "/images/1771314940-1544-whatsapp-image-2026-02-17-at-12-52-08-pm-5.jpeg",
+      "/images/1771314940-4784-whatsapp-image-2026-02-17-at-12-52-08-pm.jpeg"
     ],
     "summary": "Core Overhaul & Reconditioning Services",
     "blocks": [
@@ -489,10 +489,10 @@ export const PRODUCTS = [
     "title": "Valve Remote Control System",
     "categorySlug": "automation-work",
     "images": [
-      "./images/1771313540-1991-whatsapp-image-2026-02-17-at-12-38-19-pm.jpeg",
-      "./images/1771313553-2294-whatsapp-image-2026-02-17-at-12-38-01-pm.jpeg",
-      "./images/1771313556-8071-whatsapp-image-2026-02-17-at-12-38-37-pm.jpeg",
-      "./images/1771313560-4676-whatsapp-image-2026-02-17-at-12-38-31-pm.jpeg"
+      "/images/1771313540-1991-whatsapp-image-2026-02-17-at-12-38-19-pm.jpeg",
+      "/images/1771313553-2294-whatsapp-image-2026-02-17-at-12-38-01-pm.jpeg",
+      "/images/1771313556-8071-whatsapp-image-2026-02-17-at-12-38-37-pm.jpeg",
+      "/images/1771313560-4676-whatsapp-image-2026-02-17-at-12-38-31-pm.jpeg"
     ],
     "summary": "We provide servicing for Valve Remote Control (VRC) systems. These services deliver centralized, high-precision management of fluid handling for both...",
     "blocks": [
@@ -507,22 +507,22 @@ export const PRODUCTS = [
 export const GALLERY_IMAGES = [
   {
     "id": "gal-1",
-    "image": "./images/1771327838-5992-pic4.jpg",
+    "image": "/images/1771327838-5992-pic4.jpg",
     "title": "SPLG Engineers Project 1"
   },
   {
     "id": "gal-2",
-    "image": "./images/1771327842-7579-pic6.jpg",
+    "image": "/images/1771327842-7579-pic6.jpg",
     "title": "SPLG Engineers Project 2"
   },
   {
     "id": "gal-3",
-    "image": "./images/1771327845-1960-pic7.jpg",
+    "image": "/images/1771327845-1960-pic7.jpg",
     "title": "SPLG Engineers Project 3"
   },
   {
     "id": "gal-4",
-    "image": "./images/1771327849-5656-pic8.jpg",
+    "image": "/images/1771327849-5656-pic8.jpg",
     "title": "SPLG Engineers Project 4"
   }
 ];
@@ -557,7 +557,7 @@ export const BLOGS = [
     "title": "Complete Steering Gear & Hydraulic System Overhauling",
     "date": "2025-12-25",
     "author": "Admin",
-    "image": "./images/1771331487-6586-thum1.jpg",
+    "image": "/images/1771331487-6586-thum1.jpg",
     "excerpt": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual.",
     "blocks": [
       {
@@ -571,7 +571,7 @@ export const BLOGS = [
     "title": "Deck Cranes, Windlass & Mooring Winches Repair Solutions",
     "date": "2025-12-27",
     "author": "Admin",
-    "image": "./images/1771331526-5810-thum1.jpg",
+    "image": "/images/1771331526-5810-thum1.jpg",
     "excerpt": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual.",
     "blocks": [
       {
@@ -585,7 +585,7 @@ export const BLOGS = [
     "title": "ME Alpha Lubricator, Pneumatic Maneuvering & Decarb Services",
     "date": "2026-02-25",
     "author": "Admin",
-    "image": "./images/1771331632-2938-thum1.jpg",
+    "image": "/images/1771331632-2938-thum1.jpg",
     "excerpt": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual.",
     "blocks": [
       {
@@ -599,7 +599,7 @@ export const BLOGS = [
     "title": "VRCS Retrofit & Hydraulic Actuator Overhauling Services",
     "date": "2025-12-23",
     "author": "Admin",
-    "image": "./images/1771331553-4707-thum1.jpg",
+    "image": "/images/1771331553-4707-thum1.jpg",
     "excerpt": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual.",
     "blocks": [
       {
@@ -627,7 +627,7 @@ export const FAQS = [
     id: 'faq-3',
     question: 'Do you supply genuine spare parts?',
     answer:
-      'Yes, we supply genuine spares including Rexroth and Aventics components, hydraulic seals, actuator kits, and other certified marine spare parts as per maker’s manual.',
+      'Yes, we supply genuine spares including Rexroth and Aventics components, hydraulic seals, actuator kits, and other certified marine spare parts as per makerâ€™s manual.',
   },
   {
     id: 'faq-4',

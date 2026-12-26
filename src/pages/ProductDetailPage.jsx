@@ -40,7 +40,7 @@ export default function ProductDetailPage({ onOpenQuote }) {
 
   const category = CATEGORIES.find((c) => c.slug === product.categorySlug);
   const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 3);
-  const images = product.images.length > 0 ? product.images : ['./images/1771310586-6645-1.jpg'];
+  const images = product.images.length > 0 ? product.images : ['/images/1771310586-6645-1.jpg'];
 
   const prevImg = () => setActiveImg((p) => (p - 1 + images.length) % images.length);
   const nextImg = () => setActiveImg((p) => (p + 1) % images.length);
@@ -204,7 +204,7 @@ export default function ProductDetailPage({ onOpenQuote }) {
               Related Marine Services
             </h2>
             <Link to="/services" className="text-xs font-semibold uppercase tracking-wider text-brand-red hover:underline">
-              View All →
+              View All â†’
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">

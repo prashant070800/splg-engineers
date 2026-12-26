@@ -6,7 +6,7 @@ import { CATEGORIES } from '../data/siteData';
 export default function ProductCard({ product, onOpenQuote }) {
   const catName =
     CATEGORIES.find((c) => c.slug === product.categorySlug)?.name || 'Marine Engineering';
-  const coverImage = product.images[0] || './images/1771310586-6645-1.jpg';
+  const coverImage = product.images[0] || '/images/1771310586-6645-1.jpg';
 
   return (
     <article className="group flex flex-col bg-white border border-gray-200 border-b-4 border-b-transparent shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-b-brand-red hover:shadow-card-hover overflow-hidden">

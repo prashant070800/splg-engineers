@@ -1,12 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Using relative base './' ensures assets load correctly on BOTH:
-// 1. GitHub Pages project URLs (e.g., https://username.github.io/repo-name/)
-// 2. Custom root domain (https://splgengineers.com/)
+// Root custom domain https://splgengineers.com/ uses base '/'
+// so nested SEO routes (/product/<slug>/, /blog/<slug>/, /category/<slug>/)
+// always resolve /assets/*, /images/*, and /favicon.png reliably.
 export default defineConfig({
   plugins: [react()],
-  base: './',
+  base: '/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
