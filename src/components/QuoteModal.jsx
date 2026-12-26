@@ -1,0 +1,236 @@
+import React, { useState, useEffect } from 'react';
+import { X, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { CONTACT_FORM_ENDPOINT } from '../data/siteData';
+
+export default function QuoteModal({ isOpen, defaultSubject = '', onClose }) {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: defaultSubject,
+    message: '',
+  });
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState({ type: 'idle', text: '' });
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    setFormData((prev) => ({ ...prev, subject: defaultSubject }));
+    setErrors({});
+    setStatus({ type: 'idle', text: '' });
+  }, [defaultSubject, isOpen]);
+
+  if (!isOpen) return null;
+
+  const validate = () => {
+    const next = {};
+    if (!formData.name.trim()) next.name = 'Name is required.';
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      next.email = 'Valid email is required.';
+    }
+    if (!formData.phone.trim() || formData.phone.replace(/\D/g, '').length < 7) {
+      next.phone = 'Valid phone number is required.';
+    }
+    if (!formData.subject.trim()) next.subject = 'Service or subject is required.';
+    return next;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    setSubmitting(true);
+    setStatus({ type: 'idle', text: '' });
+
+    try {
+      if (CONTACT_FORM_ENDPOINT) {
+        const res = await fetch(CONTACT_FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            ...formData,
+            source: 'SPLG Engineers Request a Quote Modal',
+          }),
+        });
+        if (!res.ok) throw new Error('Request failed');
+        setStatus({
+          type: 'success',
+          text: 'Quote request submitted! Our engineers will get back to you promptly.',
+        });
+      } else {
+        await new Promise((r) => setTimeout(r, 500));
+        setStatus({
+          type: 'success',
+          text: 'Quote validated (preview mode). Connect VITE_CONTACT_FORM_ENDPOINT to enable live email delivery, or call +91-7303132219.',
+        });
+      }
+      setFormData({ name: '', email: '', phone: '', subject: defaultSubject, message: '' });
+      setErrors({});
+    } catch {
+      setStatus({
+        type: 'error',
+        text: 'Could not send request right now. Please email splg@splgengineers.com or call +91-7303132219.',
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quote-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-lg bg-white shadow-2xl overflow-hidden animate-fade-up"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="bg-brand-dark px-6 py-5 text-white flex items-center justify-between border-b-4 border-brand-red">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-red">
+              Fast Response
+            </p>
+            <h2
+              id="quote-modal-title"
+              className="font-display text-3xl font-bold uppercase leading-none mt-0.5"
+            >
+              Request a Quote / Call Back
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close quote modal"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-brand-red transition-colors"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} noValidate className="p-6 space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="quote-name" className="block text-xs font-semibold uppercase text-gray-600 mb-1">
+                Name *
+              </label>
+              <input
+                id="quote-name"
+                type="text"
+                value={formData.name}
+                onChange={(e) => {
+                  setFormData((p) => ({ ...p, name: e.target.value }));
+                  if (errors.name) setErrors((p) => ({ ...p, name: '' }));
+                }}
+                placeholder="Your full name"
+                className="w-full border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-red focus:outline-none"
+              />
+              {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
+            </div>
+
+            <div>
+              <label htmlFor="quote-phone" className="block text-xs font-semibold uppercase text-gray-600 mb-1">
+                Phone / WhatsApp *
+              </label>
+              <input
+                id="quote-phone"
+                type="tel"
+                value={formData.phone}
+                onChange={(e) => {
+                  setFormData((p) => ({ ...p, phone: e.target.value }));
+                  if (errors.phone) setErrors((p) => ({ ...p, phone: '' }));
+                }}
+                placeholder="+91-XXXXXXXXXX"
+                className="w-full border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-red focus:outline-none"
+              />
+              {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="quote-email" className="block text-xs font-semibold uppercase text-gray-600 mb-1">
+              Email Address *
+            </label>
+            <input
+              id="quote-email"
+              type="email"
+              value={formData.email}
+              onChange={(e) => {
+                setFormData((p) => ({ ...p, email: e.target.value }));
+                if (errors.email) setErrors((p) => ({ ...p, email: '' }));
+              }}
+              placeholder="name@company.com"
+              className="w-full border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-red focus:outline-none"
+            />
+            {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="quote-subject" className="block text-xs font-semibold uppercase text-gray-600 mb-1">
+              Service / Vessel Subject *
+            </label>
+            <input
+              id="quote-subject"
+              type="text"
+              value={formData.subject}
+              onChange={(e) => {
+                setFormData((p) => ({ ...p, subject: e.target.value }));
+                if (errors.subject) setErrors((p) => ({ ...p, subject: '' }));
+              }}
+              placeholder="e.g., Steering Gear Overhaul at Mumbai"
+              className="w-full border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-red focus:outline-none"
+            />
+            {errors.subject && <p className="mt-1 text-xs text-red-600">{errors.subject}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="quote-message" className="block text-xs font-semibold uppercase text-gray-600 mb-1">
+              Scope / Port &amp; ETA (Optional)
+            </label>
+            <textarea
+              id="quote-message"
+              rows="3"
+              value={formData.message}
+              onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
+              placeholder="Share port location, vessel ETA, and required technical work..."
+              className="w-full border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-red focus:outline-none"
+            />
+          </div>
+
+          {status.text && (
+            <div
+              role="status"
+              className={`flex items-start gap-2 rounded p-3 text-xs ${
+                status.type === 'success'
+                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                  : 'bg-red-50 text-red-800 border border-red-200'
+              }`}
+            >
+              {status.type === 'success' ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+              ) : (
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+              )}
+              <span>{status.text}</span>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="btn-primary w-full disabled:opacity-70"
+          >
+            <Send className="h-4 w-4" />
+            {submitting ? 'Submitting...' : 'Submit Request'}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}

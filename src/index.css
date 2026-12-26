@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Teko', sans-serif;
+    letter-spacing: 0.015em;
+  }
+}
+
+@layer components {
+  .section-kicker {
+    @apply inline-flex items-center gap-3 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-brand-red;
+  }
+
+  .section-kicker::before,
+  .section-kicker::after {
+    content: '';
+    @apply h-[2px] w-7 bg-brand-red;
+  }
+
+  .section-kicker-left::after {
+    @apply hidden;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-brand-red px-6 py-3 font-sans text-sm font-semibold uppercase tracking-wider text-white transition-all duration-200 hover:bg-brand-red-dark focus:outline-none focus:ring-2 focus:ring-brand-red focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-brand-dark px-6 py-3 font-sans text-sm font-semibold uppercase tracking-wider text-white transition-all duration-200 hover:bg-brand-red focus:outline-none focus:ring-2 focus:ring-brand-dark focus:ring-offset-2;
+  }
+}
+
+/* Smooth fade-in animation for hero slides and modals */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.55s ease-out both;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f5f7;
+}
+::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e01a1a;
+}

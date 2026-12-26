@@ -1,0 +1,215 @@
+import React, { useState } from 'react';
+import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { CONTACT_FORM_ENDPOINT } from '../data/siteData';
+
+export default function ContactForm({ dark = false, defaultSubject = '', title, kicker }) {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: defaultSubject,
+    message: '',
+  });
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState({ type: 'idle', text: '' });
+  const [submitting, setSubmitting] = useState(false);
+
+  const validate = () => {
+    const next = {};
+    if (!formData.name.trim()) next.name = 'Please enter your name.';
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      next.email = 'Please enter a valid email address.';
+    }
+    if (!formData.phone.trim() || formData.phone.replace(/\D/g, '').length < 7) {
+      next.phone = 'Please enter a valid phone number.';
+    }
+    if (!formData.subject.trim()) next.subject = 'Please enter a subject.';
+    if (!formData.message.trim() || formData.message.trim().length < 10) {
+      next.message = 'Please enter a message (at least 10 characters).';
+    }
+    return next;
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((p) => ({ ...p, [name]: value }));
+    if (errors[name]) setErrors((p) => ({ ...p, [name]: '' }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      setStatus({ type: 'error', text: 'Please fix the highlighted fields.' });
+      return;
+    }
+    setSubmitting(true);
+    setStatus({ type: 'idle', text: '' });
+    try {
+      if (CONTACT_FORM_ENDPOINT) {
+        const res = await fetch(CONTACT_FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...formData, source: 'SPLG Engineers Website' }),
+        });
+        if (!res.ok) throw new Error('Submission failed');
+        setStatus({ type: 'success', text: 'Thank you! Your message has been sent.' });
+      } else {
+        await new Promise((r) => setTimeout(r, 500));
+        setStatus({
+          type: 'success',
+          text: 'Validated (preview mode). Set VITE_CONTACT_FORM_ENDPOINT in .env to receive live emails, or call/WhatsApp +91-7303132219.',
+        });
+      }
+      setFormData({ name: '', email: '', phone: '', subject: defaultSubject, message: '' });
+      setErrors({});
+    } catch {
+      setStatus({
+        type: 'error',
+        text: 'Unable to send message right now. Please email splg@splgengineers.com or call +91-7303132219.',
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const inputClass = dark
+    ? 'w-full bg-white px-4 py-3 text-sm text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-dark'
+    : 'w-full border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder-gray-500 focus:border-brand-red focus:outline-none';
+
+  return (
+    <div>
+      {kicker && (
+        <p
+          className={`font-sans text-xs font-semibold uppercase tracking-[0.2em] ${
+            dark ? 'text-red-100' : 'text-brand-red'
+          }`}
+        >
+          {kicker}
+        </p>
+      )}
+      {title && (
+        <h2
+          className={`mt-1 font-display text-4xl sm:text-5xl font-bold uppercase leading-none ${
+            dark ? 'text-white' : 'text-brand-dark'
+          }`}
+        >
+          {title}
+        </h2>
+      )}
+
+      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <input
+              name="name"
+              type="text"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="Name *"
+              className={inputClass}
+            />
+            {errors.name && (
+              <p className={`mt-1 text-xs ${dark ? 'text-yellow-200' : 'text-red-600'}`}>
+                {errors.name}
+              </p>
+            )}
+          </div>
+          <div>
+            <input
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Email *"
+              className={inputClass}
+            />
+            {errors.email && (
+              <p className={`mt-1 text-xs ${dark ? 'text-yellow-200' : 'text-red-600'}`}>
+                {errors.email}
+              </p>
+            )}
+          </div>
+          <div>
+            <input
+              name="phone"
+              type="tel"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="Phone / Mobile Number *"
+              className={inputClass}
+            />
+            {errors.phone && (
+              <p className={`mt-1 text-xs ${dark ? 'text-yellow-200' : 'text-red-600'}`}>
+                {errors.phone}
+              </p>
+            )}
+          </div>
+          <div>
+            <input
+              name="subject"
+              type="text"
+              value={formData.subject}
+              onChange={handleChange}
+              placeholder="Subject *"
+              className={inputClass}
+            />
+            {errors.subject && (
+              <p className={`mt-1 text-xs ${dark ? 'text-yellow-200' : 'text-red-600'}`}>
+                {errors.subject}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <textarea
+            name="message"
+            rows="4"
+            value={formData.message}
+            onChange={handleChange}
+            placeholder="Message *"
+            className={inputClass}
+          />
+          {errors.message && (
+            <p className={`mt-1 text-xs ${dark ? 'text-yellow-200' : 'text-red-600'}`}>
+              {errors.message}
+            </p>
+          )}
+        </div>
+
+        {status.text && (
+          <div
+            role="status"
+            className={`flex items-start gap-2 rounded p-3 text-xs sm:text-sm ${
+              status.type === 'success'
+                ? dark
+                  ? 'bg-emerald-900/80 text-emerald-50'
+                  : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                : dark
+                ? 'bg-brand-dark/90 text-yellow-200'
+                : 'bg-red-50 text-red-800 border border-red-200'
+            }`}
+          >
+            {status.type === 'success' ? (
+              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+            ) : (
+              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+            )}
+            <span>{status.text}</span>
+          </div>
+        )}
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className={`${dark ? 'btn-secondary' : 'btn-primary'} w-full sm:w-auto disabled:opacity-70`}
+        >
+          <Send className="h-4 w-4" />
+          {submitting ? 'Sending...' : 'Submit Now'}
+        </button>
+      </form>
+    </div>
+  );
+}
