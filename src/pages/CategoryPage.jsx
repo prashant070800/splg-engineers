@@ -12,9 +12,9 @@ export default function CategoryPage({ onOpenQuote }) {
   if (!category) {
     return (
       <>
-        <PageBanner title="Category Not Found" breadcrumbs={[{ label: 'Services', to: '/services' }]} />
+        <PageBanner title="Category Not Found" breadcrumbs={[{ label: 'Services', to: '/services/' }]} />
         <div className="mx-auto max-w-4xl px-4 py-16 text-center">
-          <Link to="/services" className="btn-primary">
+          <Link to="/services/" className="btn-primary">
             View All Services
           </Link>
         </div>
@@ -27,7 +27,7 @@ export default function CategoryPage({ onOpenQuote }) {
       <PageBanner
         title={category.name}
         breadcrumbs={[
-          { label: 'Services', to: '/services' },
+          { label: 'Services', to: '/services/' },
           { label: category.name },
         ]}
       />
@@ -61,7 +61,7 @@ export default function CategoryPage({ onOpenQuote }) {
                 >
                   Request a Quote
                 </button>
-                <Link to="/services" className="btn-secondary">
+                <Link to="/services/" className="btn-secondary">
                   Browse All 13 Services
                 </Link>
               </div>

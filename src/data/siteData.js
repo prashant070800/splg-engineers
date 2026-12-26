@@ -109,13 +109,13 @@ export const CATEGORIES = [
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  'Hydraulic sailing Squad with Seaman book. Steering Gear System - Complete Dry dock Service of system including Cylinder Ram Seals renewal, Main Hydraulic Pumps & complete Valve blocks overhauling. Deck Cranes (Hose Handling & Provision Cranes) - Hoses renewal, Counterbalance Valves overhauling, Slew, Hoist & Jib units servicing, Luffing Cylinder Seal renewal & troubleshooting, Hoisting, Slewing & Luffing limit settings as per makers manual, Encoder Calibrations, Rocking test. VRCS - Complete retrofit works, Overhauling of Hydraulic Actuators (Brand - Damcoss, Nakakita), Solenoid Valves, Valve opening indicators & HPU Units. Anchor Windlass & Mooring Winches - Repair of Main Gear box, Overhauling & testing of Windlass Hydro-motors (Piston type & Vane type), Renewal of Windlass brass bushes, brake band liners, Renewal of Front & rear Hydro-motor Shaft seals. ME Alpha Lubricator Dry dock Services with Spares.',
+  'Hydraulic sailing Squad with Seaman book. Steering Gear System - Complete Dry dock Service of system including Cylinder Ram Seals renewal, Main Hydraulic Pumps & complete Valve blocks overhauling. Deck Cranes (Hose Handling & Provision Cranes) - Hoses renewal, Counterbalance Valves overhauling, Slew, Hoist & Jib units servicing, Luffing Cylinder Seal renewal & troubleshooting, Hoisting, Slewing & Luffing limit settings as per makers manual, Encoder Calibrations, Rocking test. VRCS - Complete retrofit works, Overhauling of Hydraulic Actuators (Brand - Damcos, Nakakita), Solenoid Valves, Valve opening indicators & HPU Units. Anchor Windlass & Mooring Winches - Repair of Main Gear box, Overhauling & testing of Windlass Hydro-motors (Piston type & Vane type), Renewal of Windlass brass bushes, brake band liners, Renewal of Front & rear Hydro-motor Shaft seals. ME Alpha Lubricator Dry dock Services with Spares.',
   'ME Units Decarbs & Liner Replacements for Vessels at Ports & Anchorages in UAE, INDIA, SINGAPORE, EGYPT, OMAN.',
 ];
 
 export const STATS = [
   { value: 500, suffix: '', label: 'Projects Completed' },
-  { value: 25, suffix: '', label: 'Work Employed' },
+  { value: 25, suffix: '', label: 'Skilled Engineers' },
   { value: 500, suffix: '', label: 'Satisfied Clients' },
   { value: 13, suffix: '', label: 'Years of Experience' },
 ];
@@ -140,7 +140,7 @@ export const CORE_STRENGTHS = [
     title: 'Quality Policy',
     image: '/images/1771235112-9782-pic3.jpg',
     description:
-      'We are committed to maintaining the highest standards of quality in all marine engineering services. Our processes follow makerâ€™s manuals, class requirements, and strict safety regulations. Through skilled technicians, genuine spare parts, and detailed testing procedures, we ensure reliable performance, long-term durability, and complete customer satisfaction.',
+      'We are committed to maintaining the highest standards of quality in all marine engineering services. Our processes follow maker’s manuals, class requirements, and strict safety regulations. Through skilled technicians, genuine spare parts, and detailed testing procedures, we ensure reliable performance, long-term durability, and complete customer satisfaction.',
   },
 ];
 
@@ -203,7 +203,7 @@ export const PRODUCTS = [
   },
   {
     "slug": "cranes-hydraulic-and-eloctronic-control-repair-and-inspection-services",
-    "title": "Cranes Hydraulic and Eloctronic Control Repair and Inspection Services",
+    "title": "Cranes Hydraulic and Electronic Control Repair and Inspection Services",
     "categorySlug": "mechanical-work",
     "images": [
       "/images/1771315146-3513-whatsapp-image-2026-02-17-at-12-53-27-pm-2.jpeg",
@@ -219,7 +219,7 @@ export const PRODUCTS = [
       {
         "type": "list",
         "items": [
-          "Hydraulic Pump & Motor Reconditioning: Expert overhauling of axial piston pumps and motors with a focus on restoring 0â€“100% flow accuracy and system pressure.",
+          "Hydraulic Pump & Motor Reconditioning: Expert overhauling of axial piston pumps and motors with a focus on restoring 0–100% flow accuracy and system pressure.",
           "Cylinder & Luffing Services: Repairing and resealing of luffing, folding, and telescopic cylinders, including rectification of internal leakages and piston rod re-chroming.",
           "Winch & Slewing Gearbox Maintenance: Complete teardown of slewing and hoisting gearboxes to replace worn pivot bearings, oil seals, and brake linings.",
           "Mechanical Integrity: Inspection and repair of crane jibs, sheave blocks, and hook blocks to ensure structural safety."
@@ -364,7 +364,7 @@ export const PRODUCTS = [
       {
         "type": "list",
         "items": [
-          "Oxygen Analyzer Calibration: Precise calibration of Oâ‚‚ sensors and transmitters to ensure readings remain below the critical 8% threshold.",
+          "Oxygen Analyzer Calibration: Precise calibration of O₂ sensors and transmitters to ensure readings remain below the critical 8% threshold.",
           "Deck Seal & Scrubber Maintenance: Overhauling deck water seals and scrubber towers to ensure gas cooling and removal of sulfur/soot.",
           "Safety Interlock Testing: Troubleshooting and testing alarms and trips, including high gas temperature, low water pressure, and high scrubber level shutdowns.",
           "IGG Furnace Control: Repairing the automated control logic for burner start-up, gas-freeing modes, and pressure regulation."
@@ -403,7 +403,7 @@ export const PRODUCTS = [
   },
   {
     "slug": "main-engine-safety-system-governer-control-and-telegraph",
-    "title": "Main Engine Safety System, Governer Control And Telegraph",
+    "title": "Main Engine Safety System, Governor Control and Telegraph",
     "categorySlug": "automation-work",
     "images": [
       "/images/1771314718-6920-whatsapp-image-2026-02-17-at-12-51-31-pm-2.jpeg",
@@ -558,11 +558,24 @@ export const BLOGS = [
     "date": "2025-12-25",
     "author": "Admin",
     "image": "/images/1771331487-6586-thum1.jpg",
-    "excerpt": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual.",
+    "excerpt": "Dry dock steering gear overhauling covering cylinder ram seal renewal, hydraulic pumps, valve blocks, oil flushing, and class rudder timing tests.",
     "blocks": [
       {
         "type": "p",
-        "text": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual."
+        "text": "A vessel's steering gear is a critical SOLAS safety system. Proactive dry dock servicing eliminates unexpected rudder failures, reduces off-hire risk, and keeps the vessel compliant with classification society requirements."
+      },
+      {
+        "type": "p",
+        "text": "SPLG Engineers executes end-to-end steering gear overhauls including dismantling and renewal of cylinder ram seals, axial piston and vane main hydraulic pump servicing, complete valve block lapping, hydraulic oil flushing, and cleanliness verification."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Cylinder ram seal renewal and piston rod inspection per maker manual.",
+          "Main hydraulic pump and relief/bypass valve block overhauling.",
+          "Emergency hard-over to hard-over rudder timing and leakage testing.",
+          "Seaman Book riding squad support across India, UAE, Singapore, Egypt, and Oman."
+        ]
       }
     ]
   },
@@ -572,11 +585,24 @@ export const BLOGS = [
     "date": "2025-12-27",
     "author": "Admin",
     "image": "/images/1771331526-5810-thum1.jpg",
-    "excerpt": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual.",
+    "excerpt": "Onboard deck crane, anchor windlass, and mooring winch repairs including hoses, counterbalance valves, hydro-motors, brake liners, and rocking tests.",
     "blocks": [
       {
         "type": "p",
-        "text": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual."
+        "text": "Exposed deck machinery operates under harsh saltwater corrosion and heavy shock loads. Scheduled overhauling of hose handling cranes, provision cranes, anchor windlasses, and mooring winches protects crew safety and cargo turnaround schedules."
+      },
+      {
+        "type": "p",
+        "text": "Our hydraulic squads service slew, hoist, and jib drive assemblies, renew high-pressure hoses and luffing cylinder seals, and overhaul main gearboxes and piston/vane hydro-motors both at berth and in dry dock."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Counterbalance valve overhauling and hoisting/slewing/luffing limit settings.",
+          "Encoder calibration, bearing wear checks, and final crane rocking tests.",
+          "Renewal of windlass brass bushes, brake band liners, and hydro-motor shaft seals.",
+          "Brake holding capacity verification and load testing per maker specifications."
+        ]
       }
     ]
   },
@@ -586,11 +612,24 @@ export const BLOGS = [
     "date": "2026-02-25",
     "author": "Admin",
     "image": "/images/1771331632-2938-thum1.jpg",
-    "excerpt": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual.",
+    "excerpt": "Main engine Alpha Lubricator dry dock servicing, pneumatic maneuvering valve troubleshooting, unit decarbonization, and cylinder liner replacements.",
     "blocks": [
       {
         "type": "p",
-        "text": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual."
+        "text": "Accurate cylinder oil dosing and clean scavenging spaces directly extend piston ring life, minimize cylinder liner wear, and maintain main engine fuel efficiency during long ocean passages."
+      },
+      {
+        "type": "p",
+        "text": "SPLG Engineers provides ME Alpha Lubricator dry dock servicing with certified spares alongside pneumatic maneuvering control troubleshooting, governor tuning, and emergency unit decarbs at ports and anchorages."
+      },
+      {
+        "type": "list",
+        "items": [
+          "ME Alpha Lubricator servicing, accumulator checks, and feedback signal calibration.",
+          "Main engine unit decarbonization and cylinder liner replacements at anchorage.",
+          "Pneumatic maneuvering valve block overhaul and air-leak troubleshooting.",
+          "Rapid Seaman Book mobilization coordinated with vessel ETA."
+        ]
       }
     ]
   },
@@ -600,11 +639,24 @@ export const BLOGS = [
     "date": "2025-12-23",
     "author": "Admin",
     "image": "/images/1771331553-4707-thum1.jpg",
-    "excerpt": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual.",
+    "excerpt": "Complete VRCS retrofit works and Damcos or Nakakita hydraulic actuator overhauling, solenoid banks, position indicators, and HPU servicing.",
     "blocks": [
       {
         "type": "p",
-        "text": "Comprehensive dry dock services including cylinder ram seals renewal, hydraulic pumps overhaul, valve block servicing and full system testing as per makers manual."
+        "text": "Tankers and bulk carriers depend on responsive Valve Remote Control Systems (VRCS) for safe ballast and cargo operations. Internal actuator seal bypass, stuck solenoid valves, or inaccurate valve position indicators can delay port turnaround."
+      },
+      {
+        "type": "p",
+        "text": "We deliver turnkey VRCS retrofits and precision actuator overhauling for leading OEM brands including Damcos and Nakakita, restoring tight shut-off, accurate open/close indication, and reliable hydraulic power unit (HPU) pressure."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Hydraulic actuator strip-down, barrel inspection, and seal kit renewal (Damcos, Nakakita).",
+          "Solenoid valve bank servicing and electrical coil/wiring diagnostics.",
+          "Valve opening indicator calibration and mimic console verification.",
+          "HPU pump, accumulator, and pressure switch testing."
+        ]
       }
     ]
   }
@@ -627,7 +679,7 @@ export const FAQS = [
     id: 'faq-3',
     question: 'Do you supply genuine spare parts?',
     answer:
-      'Yes, we supply genuine spares including Rexroth and Aventics components, hydraulic seals, actuator kits, and other certified marine spare parts as per makerâ€™s manual.',
+      'Yes, we supply genuine spares including Rexroth and Aventics components, hydraulic seals, actuator kits, and other certified marine spare parts as per maker’s manual.',
   },
   {
     id: 'faq-4',

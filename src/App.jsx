@@ -50,22 +50,22 @@ function RouteMetaAndScroll() {
     window.scrollTo(0, 0);
 
     const cleanPath = pathname.replace(/\/+$/, '') || '/';
-    let title = 'SPLG Engineers | Marine & Hydraulic Engineering Services in Mumbai & Worldwide';
+    let title = 'SPLG Engineers | Marine & Hydraulic Engineering Mumbai';
 
     if (cleanPath === '/about') {
-      title = 'About Us | SPLG Engineers — Marine & Hydraulic Specialists Since 2016';
+      title = 'About Us | SPLG Engineers Mumbai';
     } else if (cleanPath === '/services' || cleanPath === '/all-products') {
-      title = 'Marine & Hydraulic Engineering Services | SPLG Engineers';
+      title = 'Marine & Hydraulic Services | SPLG Engineers';
     } else if (cleanPath === '/gallery') {
-      title = 'Project Gallery | SPLG Engineers — Onboard & Dry Dock Work';
+      title = 'Project Gallery | SPLG Engineers';
     } else if (cleanPath === '/blogs') {
-      title = 'Marine Engineering Blog & Insights | SPLG Engineers';
+      title = 'Marine Engineering Blog | SPLG Engineers';
     } else if (cleanPath === '/reviews') {
-      title = 'Client Reviews & Testimonials | SPLG Engineers';
+      title = 'Client Reviews | SPLG Engineers';
     } else if (cleanPath === '/locations') {
-      title = 'Service Locations — Mumbai, UAE, Singapore, Egypt & Oman | SPLG Engineers';
+      title = 'Service Locations | SPLG Engineers';
     } else if (cleanPath === '/contact') {
-      title = 'Contact Us | SPLG Engineers — Darukhana, Mazgaon, Mumbai';
+      title = 'Contact SPLG Engineers | Mazgaon, Mumbai';
     } else if (cleanPath.startsWith('/category/')) {
       const slug = cleanPath.replace('/category/', '');
       const cat = CATEGORIES.find((c) => c.slug === slug);
@@ -77,7 +77,7 @@ function RouteMetaAndScroll() {
     } else if (cleanPath.startsWith('/blog/')) {
       const slug = cleanPath.replace('/blog/', '');
       const blog = BLOGS.find((b) => b.slug === slug);
-      if (blog) title = `${blog.title} | SPLG Engineers Blog`;
+      if (blog) title = `${blog.title} | SPLG Blog`;
     }
 
     document.title = title;

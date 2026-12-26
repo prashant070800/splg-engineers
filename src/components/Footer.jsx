@@ -16,7 +16,7 @@ export default function Footer() {
             </Link>
             <p className="text-sm leading-relaxed text-gray-400">
               Hydraulic sailing Squad with Seaman book. Steering Gear System - Complete Dry dock Service of system including Cylinder Ram Seals renewal, Main Hydraulic Pumps &amp; complete Valve blocks...{' '}
-              <Link to="/about" className="text-brand-red hover:underline font-medium">
+              <Link to="/about/" className="text-brand-red hover:underline font-medium">
                 Learn More
               </Link>
             </p>
@@ -58,13 +58,13 @@ export default function Footer() {
                 <ul className="space-y-2 text-sm">
                   {[
                     { label: 'Home', to: '/' },
-                    { label: 'About', to: '/about' },
-                    { label: 'Services', to: '/services' },
-                    { label: 'Gallery', to: '/gallery' },
-                    { label: 'Blog', to: '/blogs' },
-                    { label: 'Reviews', to: '/reviews' },
-                    { label: 'Locations', to: '/locations' },
-                    { label: 'Contact Us', to: '/contact' },
+                    { label: 'About', to: '/about/' },
+                    { label: 'Services', to: '/services/' },
+                    { label: 'Gallery', to: '/gallery/' },
+                    { label: 'Blog', to: '/blogs/' },
+                    { label: 'Reviews', to: '/reviews/' },
+                    { label: 'Locations', to: '/locations/' },
+                    { label: 'Contact Us', to: '/contact/' },
                   ].map((item) => (
                     <li key={item.to}>
                       <Link
@@ -87,7 +87,7 @@ export default function Footer() {
                   {CATEGORIES.map((cat) => (
                     <li key={cat.slug}>
                       <Link
-                        to={`/category/${cat.slug}`}
+                        to={`/category/${cat.slug}/`}
                         className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white transition-colors"
                       >
                         <ChevronRight className="h-3.5 w-3.5 text-brand-red" />

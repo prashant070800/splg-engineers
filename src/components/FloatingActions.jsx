@@ -57,7 +57,7 @@ export default function FloatingActions({ onOpenQuote }) {
           <Home className="h-4 w-4" />
           Home
         </Link>
-        <Link to="/services" className="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-medium hover:text-brand-red">
+        <Link to="/services/" className="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-medium hover:text-brand-red">
           <Grid2x2 className="h-4 w-4" />
           Products
         </Link>

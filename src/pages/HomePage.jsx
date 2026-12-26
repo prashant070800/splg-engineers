@@ -87,12 +87,12 @@ export default function HomePage({ onOpenQuote }) {
                     {slide.subtitle}
                   </p>
                   <div className="mt-8 flex flex-wrap gap-4">
-                    <Link to="/contact" className="btn-primary">
+                    <Link to="/contact/" className="btn-primary">
                       Read More
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                     <Link
-                      to="/services"
+                      to="/services/"
                       className="inline-flex items-center gap-2 border-2 border-white/80 bg-white/10 px-6 py-3 font-sans text-sm font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-brand-dark transition-all"
                     >
                       All Services
@@ -149,7 +149,7 @@ export default function HomePage({ onOpenQuote }) {
             {CATEGORIES.map((cat) => (
               <Link
                 key={cat.slug}
-                to={`/category/${cat.slug}`}
+                to={`/category/${cat.slug}/`}
                 className="group flex flex-col items-center text-center"
               >
                 <div className="h-36 w-36 sm:h-40 sm:w-40 rounded-full p-2 border-2 border-dashed border-gray-300 transition-all group-hover:border-brand-red group-hover:scale-105">
@@ -202,7 +202,7 @@ export default function HomePage({ onOpenQuote }) {
                 ))}
               </div>
               <div className="mt-8">
-                <Link to="/about" className="btn-secondary">
+                <Link to="/about/" className="btn-secondary">
                   Know More About SPLG Engineers
                   <ChevronRight className="h-4 w-4" />
                 </Link>
@@ -222,7 +222,7 @@ export default function HomePage({ onOpenQuote }) {
                 Comprehensive Marine Engineering Solutions
               </h2>
             </div>
-            <Link to="/services" className="btn-primary shrink-0">
+            <Link to="/services/" className="btn-primary shrink-0">
               More Detail ({PRODUCTS.length})
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -289,7 +289,7 @@ export default function HomePage({ onOpenQuote }) {
                 {currentStrength.description}
               </p>
               <div className="mt-7">
-                <Link to="/about" className="btn-primary">
+                <Link to="/about/" className="btn-primary">
                   More Detail
                   <ChevronRight className="h-4 w-4" />
                 </Link>
@@ -313,7 +313,7 @@ export default function HomePage({ onOpenQuote }) {
             {GALLERY_IMAGES.map((g) => (
               <Link
                 key={g.id}
-                to="/gallery"
+                to="/gallery/"
                 className="group relative h-64 sm:h-72 overflow-hidden bg-brand-dark shadow-card"
               >
                 <img
@@ -331,7 +331,7 @@ export default function HomePage({ onOpenQuote }) {
           </div>
 
           <div className="mt-9 text-center">
-            <Link to="/gallery" className="btn-primary">
+            <Link to="/gallery/" className="btn-primary">
               Know More
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -388,7 +388,7 @@ export default function HomePage({ onOpenQuote }) {
                 </div>
               </div>
               <div className="mt-6">
-                <Link to="/reviews" className="btn-primary">
+                <Link to="/reviews/" className="btn-primary">
                   Know More
                 </Link>
               </div>
@@ -411,7 +411,7 @@ export default function HomePage({ onOpenQuote }) {
                 Dry Dock, Hydraulic &amp; Marine Service Insights
               </h2>
             </div>
-            <Link to="/blogs" className="btn-primary shrink-0">
+            <Link to="/blogs/" className="btn-primary shrink-0">
               All Blogs
             </Link>
           </div>
@@ -419,7 +419,7 @@ export default function HomePage({ onOpenQuote }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {featuredBlog && (
               <article className="lg:col-span-6 flex flex-col bg-white shadow-card overflow-hidden group">
-                <Link to={`/blog/${featuredBlog.slug}`} className="h-64 overflow-hidden block">
+                <Link to={`/blog/${featuredBlog.slug}/`} className="h-64 overflow-hidden block">
                   <img
                     src={featuredBlog.image}
                     alt={featuredBlog.title}
@@ -435,13 +435,13 @@ export default function HomePage({ onOpenQuote }) {
                     </span>
                   </div>
                   <h3 className="mt-2 font-display text-3xl font-bold uppercase text-brand-dark group-hover:text-brand-red leading-tight">
-                    <Link to={`/blog/${featuredBlog.slug}`}>{featuredBlog.title}</Link>
+                    <Link to={`/blog/${featuredBlog.slug}/`}>{featuredBlog.title}</Link>
                   </h3>
                   <p className="mt-2 flex-1 font-sans text-sm text-gray-600 line-clamp-3">
                     {featuredBlog.excerpt}
                   </p>
                   <Link
-                    to={`/blog/${featuredBlog.slug}`}
+                    to={`/blog/${featuredBlog.slug}/`}
                     className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-red hover:text-brand-dark"
                   >
                     Read More
@@ -463,11 +463,11 @@ export default function HomePage({ onOpenQuote }) {
                       <span>{blog.date}</span>
                     </div>
                     <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold uppercase text-brand-dark hover:text-brand-red leading-tight">
-                      <Link to={`/blog/${blog.slug}`}>{blog.title}</Link>
+                      <Link to={`/blog/${blog.slug}/`}>{blog.title}</Link>
                     </h3>
                   </div>
                   <Link
-                    to={`/blog/${blog.slug}`}
+                    to={`/blog/${blog.slug}/`}
                     className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-dark hover:text-brand-red"
                   >
                     Read More

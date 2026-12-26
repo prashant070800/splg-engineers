@@ -136,7 +136,7 @@ export default function Header({ onOpenQuote }) {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/about" className={navClass}>
+              <NavLink to="/about/" className={navClass}>
                 About
               </NavLink>
             </li>
@@ -172,7 +172,7 @@ export default function Header({ onOpenQuote }) {
                   {CATEGORIES.map((cat) => (
                     <Link
                       key={cat.slug}
-                      to={`/category/${cat.slug}`}
+                      to={`/category/${cat.slug}/`}
                       className="flex items-center gap-3 rounded p-2.5 hover:bg-red-50 transition-colors group"
                     >
                       <img
@@ -187,7 +187,7 @@ export default function Header({ onOpenQuote }) {
                   ))}
                   <div className="col-span-2 mt-1 border-t border-gray-100 pt-2 px-1">
                     <Link
-                      to="/services"
+                      to="/services/"
                       className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-brand-red hover:text-brand-red-dark"
                     >
                       View All 13 Services / Products
@@ -199,17 +199,17 @@ export default function Header({ onOpenQuote }) {
             </li>
 
             <li>
-              <NavLink to="/gallery" className={navClass}>
+              <NavLink to="/gallery/" className={navClass}>
                 Gallery
               </NavLink>
             </li>
             <li>
-              <NavLink to="/blogs" className={navClass}>
+              <NavLink to="/blogs/" className={navClass}>
                 Blog
               </NavLink>
             </li>
             <li>
-              <NavLink to="/contact" className={navClass}>
+              <NavLink to="/contact/" className={navClass}>
                 Contact Us
               </NavLink>
             </li>
@@ -235,7 +235,7 @@ export default function Header({ onOpenQuote }) {
             <Link to="/" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
               Home
             </Link>
-            <Link to="/about" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
+            <Link to="/about/" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
               About
             </Link>
 
@@ -257,14 +257,14 @@ export default function Header({ onOpenQuote }) {
                   {CATEGORIES.map((cat) => (
                     <Link
                       key={cat.slug}
-                      to={`/category/${cat.slug}`}
+                      to={`/category/${cat.slug}/`}
                       className="block py-2 text-sm text-gray-300 hover:text-white"
                     >
                       {cat.name}
                     </Link>
                   ))}
                   <Link
-                    to="/services"
+                    to="/services/"
                     className="block py-2 text-xs font-semibold uppercase tracking-wider text-brand-red"
                   >
                     All Services →
@@ -273,19 +273,19 @@ export default function Header({ onOpenQuote }) {
               )}
             </div>
 
-            <Link to="/gallery" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
+            <Link to="/gallery/" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
               Gallery
             </Link>
-            <Link to="/blogs" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
+            <Link to="/blogs/" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
               Blog
             </Link>
-            <Link to="/reviews" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
+            <Link to="/reviews/" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
               Reviews
             </Link>
-            <Link to="/locations" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
+            <Link to="/locations/" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
               Locations
             </Link>
-            <Link to="/contact" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
+            <Link to="/contact/" className="block rounded px-3 py-2.5 text-sm font-medium uppercase tracking-wider text-white hover:bg-brand-red">
               Contact Us
             </Link>
           </div>

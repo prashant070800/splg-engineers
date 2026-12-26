@@ -10,7 +10,7 @@ export default function ProductCard({ product, onOpenQuote }) {
 
   return (
     <article className="group flex flex-col bg-white border border-gray-200 border-b-4 border-b-transparent shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-b-brand-red hover:shadow-card-hover overflow-hidden">
-      <Link to={`/product/${product.slug}`} className="relative block h-56 overflow-hidden bg-gray-100">
+      <Link to={`/product/${product.slug}/`} className="relative block h-56 overflow-hidden bg-gray-100">
         <img
           src={coverImage}
           alt={product.title}
@@ -28,7 +28,7 @@ export default function ProductCard({ product, onOpenQuote }) {
 
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-display text-2xl sm:text-[26px] font-semibold uppercase leading-tight text-brand-dark group-hover:text-brand-red transition-colors">
-          <Link to={`/product/${product.slug}`}>{product.title}</Link>
+          <Link to={`/product/${product.slug}/`}>{product.title}</Link>
         </h3>
         {product.summary && (
           <p className="mt-2 flex-1 font-sans text-sm text-gray-600 leading-relaxed line-clamp-2">
@@ -37,7 +37,7 @@ export default function ProductCard({ product, onOpenQuote }) {
         )}
         <div className="mt-5 flex items-center justify-between gap-2 border-t border-gray-100 pt-4">
           <Link
-            to={`/product/${product.slug}`}
+            to={`/product/${product.slug}/`}
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-dark hover:text-brand-red transition-colors"
           >
             Read More

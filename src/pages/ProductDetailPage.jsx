@@ -28,9 +28,9 @@ export default function ProductDetailPage({ onOpenQuote }) {
   if (!product) {
     return (
       <>
-        <PageBanner title="Service Not Found" breadcrumbs={[{ label: 'Services', to: '/services' }]} />
+        <PageBanner title="Service Not Found" breadcrumbs={[{ label: 'Services', to: '/services/' }]} />
         <div className="mx-auto max-w-4xl px-4 py-16 text-center">
-          <Link to="/services" className="btn-primary">
+          <Link to="/services/" className="btn-primary">
             Back to All Services
           </Link>
         </div>
@@ -50,8 +50,8 @@ export default function ProductDetailPage({ onOpenQuote }) {
       <PageBanner
         title={product.title}
         breadcrumbs={[
-          { label: 'Services', to: '/services' },
-          ...(category ? [{ label: category.name, to: `/category/${category.slug}` }] : []),
+          { label: 'Services', to: '/services/' },
+          ...(category ? [{ label: category.name, to: `/category/${category.slug}/` }] : []),
           { label: product.title },
         ]}
       />
@@ -126,7 +126,7 @@ export default function ProductDetailPage({ onOpenQuote }) {
             <div className="lg:col-span-7 bg-brand-gray p-7 sm:p-10 shadow-card border-t-4 border-brand-red">
               {category && (
                 <Link
-                  to={`/category/${category.slug}`}
+                  to={`/category/${category.slug}/`}
                   className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-red hover:underline"
                 >
                   {category.name}
@@ -203,8 +203,8 @@ export default function ProductDetailPage({ onOpenQuote }) {
             <h2 className="font-display text-4xl font-bold uppercase text-brand-dark">
               Related Marine Services
             </h2>
-            <Link to="/services" className="text-xs font-semibold uppercase tracking-wider text-brand-red hover:underline">
-              View All â†’
+            <Link to="/services/" className="text-xs font-semibold uppercase tracking-wider text-brand-red hover:underline">
+              View All →
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">

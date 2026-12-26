@@ -11,9 +11,9 @@ export default function BlogDetailPage() {
   if (!blog) {
     return (
       <>
-        <PageBanner title="Article Not Found" breadcrumbs={[{ label: 'Blogs', to: '/blogs' }]} />
+        <PageBanner title="Article Not Found" breadcrumbs={[{ label: 'Blogs', to: '/blogs/' }]} />
         <div className="mx-auto max-w-4xl px-4 py-16 text-center">
-          <Link to="/blogs" className="btn-primary">
+          <Link to="/blogs/" className="btn-primary">
             Back to Blogs
           </Link>
         </div>
@@ -28,7 +28,7 @@ export default function BlogDetailPage() {
       <PageBanner
         title={blog.title}
         breadcrumbs={[
-          { label: 'Blogs', to: '/blogs' },
+          { label: 'Blogs', to: '/blogs/' },
           { label: blog.title },
         ]}
       />
@@ -74,7 +74,7 @@ export default function BlogDetailPage() {
 
                 <div className="mt-8 pt-6 border-t border-gray-100">
                   <Link
-                    to="/blogs"
+                    to="/blogs/"
                     className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-dark hover:text-brand-red"
                   >
                     <ArrowLeft className="h-4 w-4" />
@@ -100,7 +100,7 @@ export default function BlogDetailPage() {
                       <div>
                         <span className="text-[11px] text-gray-500">{post.date}</span>
                         <Link
-                          to={`/blog/${post.slug}`}
+                          to={`/blog/${post.slug}/`}
                           className="block font-display text-xl font-semibold leading-tight text-brand-dark hover:text-brand-red"
                         >
                           {post.title}

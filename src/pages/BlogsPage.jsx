@@ -21,7 +21,7 @@ export default function BlogsPage() {
                 key={blog.slug}
                 className="flex flex-col bg-white shadow-card overflow-hidden group border-b-4 border-transparent hover:border-brand-red transition-all"
               >
-                <Link to={`/blog/${blog.slug}`} className="h-64 overflow-hidden block bg-gray-200">
+                <Link to={`/blog/${blog.slug}/`} className="h-64 overflow-hidden block bg-gray-200">
                   <img
                     src={blog.image}
                     alt={blog.title}
@@ -40,13 +40,13 @@ export default function BlogsPage() {
                     </span>
                   </div>
                   <h2 className="mt-3 font-display text-3xl font-bold uppercase text-brand-dark group-hover:text-brand-red leading-tight">
-                    <Link to={`/blog/${blog.slug}`}>{blog.title}</Link>
+                    <Link to={`/blog/${blog.slug}/`}>{blog.title}</Link>
                   </h2>
                   <p className="mt-3 flex-1 font-sans text-sm text-gray-600 leading-relaxed">
                     {blog.excerpt}
                   </p>
                   <Link
-                    to={`/blog/${blog.slug}`}
+                    to={`/blog/${blog.slug}/`}
                     className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-red hover:text-brand-dark"
                   >
                     Read More
