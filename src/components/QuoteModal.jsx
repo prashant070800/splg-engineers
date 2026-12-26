@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { X, Send, CheckCircle2, AlertCircle } from 'lucide-react';
-import { CONTACT_FORM_ENDPOINT } from '../data/siteData';
+import { X, Send, CheckCircle2, AlertCircle, MessageCircle, Phone } from 'lucide-react';
+import { CONTACT_FORM_ENDPOINT, COMPANY_INFO } from '../data/siteData';
 
 export default function QuoteModal({ isOpen, defaultSubject = '', onClose }) {
   const [formData, setFormData] = useState({
@@ -229,6 +229,36 @@ export default function QuoteModal({ isOpen, defaultSubject = '', onClose }) {
             <Send className="h-4 w-4" />
             {submitting ? 'Submitting...' : 'Submit Request'}
           </button>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <a
+              href={`https://api.whatsapp.com/send?phone=917303132219&text=${encodeURIComponent(
+                [
+                  'Hi SPLG Engineers, I would like to request a quote:',
+                  formData.name ? `Name: ${formData.name}` : null,
+                  formData.subject ? `Service/Vessel: ${formData.subject}` : null,
+                  formData.phone ? `Phone: ${formData.phone}` : null,
+                  formData.email ? `Email: ${formData.email}` : null,
+                  formData.message ? `Details: ${formData.message}` : null,
+                ]
+                  .filter(Boolean)
+                  .join('\n')
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-emerald-600 px-4 py-2.5 font-sans text-xs sm:text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-emerald-700"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Send on WhatsApp
+            </a>
+            <a
+              href={`tel:${COMPANY_INFO.phoneHref}`}
+              className="inline-flex items-center justify-center gap-2 border-2 border-brand-dark px-4 py-2.5 font-sans text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-dark transition-colors hover:bg-brand-dark hover:text-white"
+            >
+              <Phone className="h-4 w-4" />
+              Call Now
+            </a>
+          </div>
         </form>
       </div>
     </div>

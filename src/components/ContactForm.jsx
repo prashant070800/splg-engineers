@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
-import { CONTACT_FORM_ENDPOINT } from '../data/siteData';
+import { Send, CheckCircle2, AlertCircle, MessageCircle, Phone } from 'lucide-react';
+import { CONTACT_FORM_ENDPOINT, COMPANY_INFO } from '../data/siteData';
 
 export default function ContactForm({ dark = false, defaultSubject = '', title, kicker }) {
   const [formData, setFormData] = useState({
@@ -201,14 +201,48 @@ export default function ContactForm({ dark = false, defaultSubject = '', title, 
           </div>
         )}
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className={`${dark ? 'btn-secondary' : 'btn-primary'} w-full sm:w-auto disabled:opacity-70`}
-        >
-          <Send className="h-4 w-4" />
-          {submitting ? 'Sending...' : 'Submit Now'}
-        </button>
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            type="submit"
+            disabled={submitting}
+            className={`${dark ? 'btn-secondary' : 'btn-primary'} w-full sm:w-auto disabled:opacity-70`}
+          >
+            <Send className="h-4 w-4" />
+            {submitting ? 'Sending...' : 'Submit Now'}
+          </button>
+
+          <a
+            href={`https://api.whatsapp.com/send?phone=917303132219&text=${encodeURIComponent(
+              [
+                'Hi SPLG Engineers,',
+                formData.name ? `Name: ${formData.name}` : null,
+                formData.subject ? `Inquiry: ${formData.subject}` : null,
+                formData.phone ? `Phone: ${formData.phone}` : null,
+                formData.message ? `Message: ${formData.message}` : null,
+              ]
+                .filter(Boolean)
+                .join('\n')
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-emerald-600 px-5 py-3 font-sans text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-emerald-700"
+          >
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp
+          </a>
+
+          <a
+            href={`tel:${COMPANY_INFO.phoneHref}`}
+            className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 font-sans text-sm font-semibold uppercase tracking-wider transition-colors ${
+              dark
+                ? 'border-2 border-white/80 text-white hover:bg-white hover:text-brand-dark'
+                : 'border-2 border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white'
+            }`}
+          >
+            <Phone className="h-4 w-4" />
+            Call Now
+          </a>
+        </div>
       </form>
     </div>
   );
