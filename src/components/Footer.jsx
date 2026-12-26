@@ -123,12 +123,26 @@ export default function Footer() {
       <div className="border-t border-white/10 bg-black/40">
         <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-2 px-4 py-5 text-xs text-gray-400 sm:px-6 lg:px-8">
           <p>© 2026 SPLG Engineers. All rights reserved.</p>
-          <a
-            href="https://splgengineers.com"
-            className="text-gray-500 hover:text-brand-red transition-colors"
-          >
-            splgengineers.com
-          </a>
+          <p className="text-gray-500">
+            Made by{' '}
+            <a
+              href="https://hellops.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-gray-300 hover:text-brand-red transition-colors"
+            >
+              Prashant
+            </a>
+            {' · '}
+            <a
+              href="https://hellops.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-brand-red transition-colors"
+            >
+              hellops.in
+            </a>
+          </p>
         </div>
       </div>
     </footer>
