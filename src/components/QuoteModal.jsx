@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Send, CheckCircle2, AlertCircle, MessageCircle, Phone } from 'lucide-react';
-import { CONTACT_FORM_ENDPOINT, COMPANY_INFO } from '../data/siteData';
+import { COMPANY_INFO } from '../data/siteData';
+import { submitInquiry } from '../utils/submitInquiry';
 
 export default function QuoteModal({ isOpen, defaultSubject = '', onClose }) {
   const [formData, setFormData] = useState({
@@ -10,12 +11,14 @@ export default function QuoteModal({ isOpen, defaultSubject = '', onClose }) {
     subject: defaultSubject,
     message: '',
   });
+  const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: 'idle', text: '' });
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     setFormData((prev) => ({ ...prev, subject: defaultSubject }));
+    setBotcheck(false);
     setErrors({});
     setStatus({ type: 'idle', text: '' });
   }, [defaultSubject, isOpen]);
@@ -47,33 +50,29 @@ export default function QuoteModal({ isOpen, defaultSubject = '', onClose }) {
     setStatus({ type: 'idle', text: '' });
 
     try {
-      if (CONTACT_FORM_ENDPOINT) {
-        const res = await fetch(CONTACT_FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            ...formData,
-            source: 'SPLG Engineers Request a Quote Modal',
-          }),
+      const result = await submitInquiry({
+        formData,
+        source: 'SPLG Engineers Request a Quote Modal',
+        botcheck,
+      });
+      if (result.mode === 'preview') {
+        setStatus({
+          type: 'success',
+          text: 'Quote validated (preview mode). Connect VITE_WEB3FORMS_ACCESS_KEY to enable live email delivery, or WhatsApp/call +91-7303132219.',
         });
-        if (!res.ok) throw new Error('Request failed');
+      } else {
         setStatus({
           type: 'success',
           text: 'Quote request submitted! Our engineers will get back to you promptly.',
         });
-      } else {
-        await new Promise((r) => setTimeout(r, 500));
-        setStatus({
-          type: 'success',
-          text: 'Quote validated (preview mode). Connect VITE_CONTACT_FORM_ENDPOINT to enable live email delivery, or call +91-7303132219.',
-        });
       }
       setFormData({ name: '', email: '', phone: '', subject: defaultSubject, message: '' });
+      setBotcheck(false);
       setErrors({});
     } catch {
       setStatus({
         type: 'error',
-        text: 'Could not send request right now. Please email splg@splgengineers.com or call +91-7303132219.',
+        text: 'Could not send request right now. Please email splg@splgengineers.com or WhatsApp/call +91-7303132219.',
       });
     } finally {
       setSubmitting(false);
@@ -115,6 +114,17 @@ export default function QuoteModal({ isOpen, defaultSubject = '', onClose }) {
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="p-6 space-y-4">
+          {/* Hidden honeypot field for spam bots */}
+          <input
+            type="checkbox"
+            name="botcheck"
+            tabIndex={-1}
+            autoComplete="off"
+            checked={botcheck}
+            onChange={(e) => setBotcheck(e.target.checked)}
+            className="hidden"
+            aria-hidden="true"
+          />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="quote-name" className="block text-xs font-semibold uppercase text-gray-600 mb-1">

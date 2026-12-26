@@ -4,8 +4,9 @@
  * All copy is extracted from the live pages and cleaned for maintainability.
  */
 
-// Contact & Quote form endpoint (set via Vite env var or GitHub Actions secret/variable).
-// Examples: Formspree, Web3Forms, Basin. Leave blank for safe preview validation mode.
+// Form delivery config (set via Vite env vars or GitHub Actions repository variables).
+// Primary: Web3Forms (https://web3forms.com). Optional fallback: custom endpoint (e.g. Formspree).
+export const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '';
 export const CONTACT_FORM_ENDPOINT = import.meta.env.VITE_CONTACT_FORM_ENDPOINT || '';
 
 export const SITE_ASSETS = {

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, MessageCircle, Phone } from 'lucide-react';
-import { CONTACT_FORM_ENDPOINT, COMPANY_INFO } from '../data/siteData';
+import { COMPANY_INFO } from '../data/siteData';
+import { submitInquiry } from '../utils/submitInquiry';
 
 export default function ContactForm({ dark = false, defaultSubject = '', title, kicker }) {
   const [formData, setFormData] = useState({
@@ -10,6 +11,7 @@ export default function ContactForm({ dark = false, defaultSubject = '', title, 
     subject: defaultSubject,
     message: '',
   });
+  const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: 'idle', text: '' });
   const [submitting, setSubmitting] = useState(false);
@@ -47,27 +49,29 @@ export default function ContactForm({ dark = false, defaultSubject = '', title, 
     setSubmitting(true);
     setStatus({ type: 'idle', text: '' });
     try {
-      if (CONTACT_FORM_ENDPOINT) {
-        const res = await fetch(CONTACT_FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...formData, source: 'SPLG Engineers Website' }),
-        });
-        if (!res.ok) throw new Error('Submission failed');
-        setStatus({ type: 'success', text: 'Thank you! Your message has been sent.' });
-      } else {
-        await new Promise((r) => setTimeout(r, 500));
+      const result = await submitInquiry({
+        formData,
+        source: 'SPLG Engineers Contact Form',
+        botcheck,
+      });
+      if (result.mode === 'preview') {
         setStatus({
           type: 'success',
-          text: 'Validated (preview mode). Set VITE_CONTACT_FORM_ENDPOINT in .env to receive live emails, or call/WhatsApp +91-7303132219.',
+          text: 'Validated (preview mode). Connect VITE_WEB3FORMS_ACCESS_KEY to receive live emails, or WhatsApp/call +91-7303132219.',
+        });
+      } else {
+        setStatus({
+          type: 'success',
+          text: 'Thank you! Your message has been sent. Our team will respond shortly.',
         });
       }
       setFormData({ name: '', email: '', phone: '', subject: defaultSubject, message: '' });
+      setBotcheck(false);
       setErrors({});
     } catch {
       setStatus({
         type: 'error',
-        text: 'Unable to send message right now. Please email splg@splgengineers.com or call +91-7303132219.',
+        text: 'Unable to send message right now. Please email splg@splgengineers.com or WhatsApp/call +91-7303132219.',
       });
     } finally {
       setSubmitting(false);
@@ -100,6 +104,17 @@ export default function ContactForm({ dark = false, defaultSubject = '', title, 
       )}
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+        {/* Hidden honeypot field for spam bots */}
+        <input
+          type="checkbox"
+          name="botcheck"
+          tabIndex={-1}
+          autoComplete="off"
+          checked={botcheck}
+          onChange={(e) => setBotcheck(e.target.checked)}
+          className="hidden"
+          aria-hidden="true"
+        />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <input

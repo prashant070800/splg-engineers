@@ -33,6 +33,7 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
+          VITE_WEB3FORMS_ACCESS_KEY: ${{ vars.VITE_WEB3FORMS_ACCESS_KEY }}
           VITE_CONTACT_FORM_ENDPOINT: ${{ vars.VITE_CONTACT_FORM_ENDPOINT }}
 
       - name: Verify CNAME file in build output
